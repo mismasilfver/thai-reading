@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thai Tone & Class Flashcards (50 Words)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;700&family=Noto+Sans+Thai:wght@400;600;700&family=Prompt:wght@400;600;700&family=Sarabun:wght@400;600;700&family=Taviraj:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hover: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --low: #f472b6;
+      --mid: #34d399;
+      --high: #fbbf24;
+      --border: #334155;
+      --radius: 16px;
+      --thai-font: "Sarabun", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px;
+    }
+
+    header {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .controls-top {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    select, button {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.08s;
+    }
+
+    select:hover, button:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background: #7dd3fc;
+    }
+
+    .progress {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      max-width: 680px;
+      height: 6px;
+      background: var(--surface);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* Flashcard 3D flip */
+    .scene {
+      width: 100%;
+      max-width: 680px;
+      height: 360px;
+      perspective: 1200px;
+      margin-bottom: 22px;
+    }
+
+    .card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .card.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-back {
+      transform: rotateY(180deg);
+      gap: 14px;
+    }
+
+    .badge-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      color: var(--muted);
+    }
+
+    .badge.low { color: var(--low); background: rgba(244, 114, 182, 0.14); }
+    .badge.mid { color: var(--mid); background: rgba(52, 211, 153, 0.14); }
+    .badge.high { color: var(--high); background: rgba(251, 191, 36, 0.14); }
+
+    .thai-word {
+      font-family: var(--thai-font);
+      font-size: clamp(3.5rem, 11vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .tone-display {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(120px, 1fr));
+      gap: 10px;
+      width: 100%;
+      max-width: 440px;
+      margin-top: 6px;
+    }
+
+    .meta-box {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .meta-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    .meta-value {
+      font-size: 0.98rem;
+      font-weight: 600;
+      margin-top: 3px;
+    }
+
+    .note {
+      font-size: 0.85rem;
+      color: var(--muted);
+      max-width: 460px;
+      line-height: 1.4;
+    }
+
+    .nav-row {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .nav-row button {
+      flex: 1;
+      padding: 12px;
+      font-weight: 600;
+    }
+
+    .shortcuts {
+      color: var(--muted);
+      font-size: 0.82rem;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    kbd {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 2px 6px;
+      font-size: 0.78rem;
+      font-family: inherit;
+    }
+
+    details {
+      width: 100%;
+      max-width: 680px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--accent);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.85rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px;
+      text-align: left;
+    }
+
+    th {
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--muted);
+    }
+
+    .font-switcher {
+      width: 100%;
+      max-width: 680px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .font-switcher-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .font-switcher label {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--accent);
+    }
+
+    .font-meta {
+      font-size: 0.86rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .font-sample {
+      font-family: var(--thai-font);
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Thai Tone &amp; Class Flashcards</h1>
+    <div class="controls-top">
+      <select id="filterSelect" aria-label="Filter deck">
+        <option value="all" data-base="All Words">All 50 Words</option>
+        <option value="Low" data-base="Low Class">Low Class</option>
+        <option value="Middle" data-base="Middle Class">Middle Class</option>
+        <option value="High" data-base="High Class">High Class</option>
+        <option value="marked" data-base="Tone Marks Only">Tone Marks Only</option>
+      </select>
+      <button id="shuffleBtn">Shuffle</button>
+      <button id="resetBtn">Reset Order</button>
+    </div>
+  </header>
+
+  <div class="progress">
+    <span id="counterText">Card 1 of 50</span>
+    <span id="roundText">Round 1: Low + Live</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+  <div class="scene">
+    <div class="card" id="flashcard">
+      <div class="card-face card-front">
+        <div class="thai-word" id="frontWord">นม</div>
+        <div class="hint">Click or press <kbd>Space</kbd> to reveal class &amp; tone</div>
+      </div>
+      <div class="card-face card-back">
+        <div class="badge-row">
+          <span class="badge" id="backClassBadge">Low Class</span>
+          <span class="badge" id="backSyllableBadge">Live</span>
+          <span class="badge" id="backVowelBadge">Short Vowel</span>
+        </div>
+        <div class="tone-display" id="backTone">Mid Tone</div>
+        <div class="meta-grid">
+          <div class="meta-box">
+            <div class="meta-label">Romanization</div>
+            <div class="meta-value" id="backRom">nom</div>
+          </div>
+          <div class="meta-box">
+            <div class="meta-label">Meaning</div>
+            <div class="meta-value" id="backMeaning">milk</div>
+          </div>
+          <div class="meta-box">
+            <div class="meta-label">Initial Consonant</div>
+            <div class="meta-value" id="backConsonant">น (Low)</div>
+          </div>
+          <div class="meta-box">
+            <div class="meta-label">Tone Mark</div>
+            <div class="meta-value" id="backMark">None</div>
+          </div>
+        </div>
+        <div class="note" id="backNote"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-row">
+    <button id="prevBtn">&larr; Previous</button>
+    <button class="btn-primary" id="flipBtn">Flip Card</button>
+    <button id="nextBtn">Next &rarr;</button>
+  </div>
+
+  <div class="shortcuts">
+    Shortcuts: <kbd>&larr;</kbd> Prev &middot; <kbd>&rarr;</kbd> Next &middot; <kbd>Space</kbd> Flip &middot; <kbd>S</kbd> Shuffle
+  </div>
+
+  <details>
+    <summary>Tone Rules Cheat Sheet</summary>
+    <table>
+      <thead>
+        <tr>
+          <th>Class</th>
+          <th>Live (Unmarked)</th>
+          <th>Dead Short</th>
+          <th>Dead Long</th>
+          <th>่ (ไม้เอก)</th>
+          <th>้ (ไม้โท)</th>
+          <th>๊ / ๋</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="color: var(--low); font-weight: 600;">Low (อักษรต่ำ)</td>
+          <td>Mid</td>
+          <td>High</td>
+          <td>Falling</td>
+          <td>Falling</td>
+          <td>High</td>
+          <td>Rare / loanwords</td>
+        </tr>
+        <tr>
+          <td style="color: var(--mid); font-weight: 600;">Middle (อักษรกลาง)</td>
+          <td>Mid</td>
+          <td>Low</td>
+          <td>Low</td>
+          <td>Low</td>
+          <td>Falling</td>
+          <td>High / Rising</td>
+        </tr>
+        <tr>
+          <td style="color: var(--high); font-weight: 600;">High (อักษรสูง)</td>
+          <td>Rising</td>
+          <td>Low</td>
+          <td>Low</td>
+          <td>Low</td>
+          <td>Falling</td>
+          <td>Not used</td>
+        </tr>
+      </tbody>
+    </table>
+  </details>
+
+  <div class="font-switcher">
+    <div class="font-switcher-row">
+      <label for="fontSelect">Flashcard Thai Font Style</label>
+      <select id="fontSelect" aria-label="Select Thai font style">
+        <option value="Sarabun" selected>Sarabun (Default)</option>
+        <option value="Taviraj">Taviraj</option>
+        <option value="Prompt">Prompt</option>
+        <option value="Kanit">Kanit</option>
+        <option value="Noto Sans Thai">Noto Sans Thai</option>
+      </select>
+    </div>
+    <div class="font-meta">
+      <span id="fontDesc">Simple and easy to read. Good default for beginners.</span>
+      <span class="font-sample" id="fontSample">สวัสดี ภาษาไทย</span>
+    </div>
+  </div>
+
+  <script>
+    const FONT_STORAGE_KEY = "thai_flashcards_font";
+
+    const FONT_INFO = {
+      "Taviraj": {
+        stack: '"Taviraj", serif',
+        desc: "Elegant, like printed books."
+      },
+      "Sarabun": {
+        stack: '"Sarabun", sans-serif',
+        desc: "Simple and easy to read. Good default for beginners."
+      },
+      "Prompt": {
+        stack: '"Prompt", sans-serif',
+        desc: "Modern and balanced."
+      },
+      "Kanit": {
+        stack: '"Kanit", sans-serif',
+        desc: "Bold and clear. Good for large headings."
+      },
+      "Noto Sans Thai": {
+        stack: '"Noto Sans Thai", sans-serif',
+        desc: "Neutral and widely supported."
+      }
+    };
+
+    const ALL_CARDS = [
+      // Round 1: Low + Live
+      { word: "นม", rom: "nom", meaning: "milk", cls: "Low", consonant: "น (Low)", syllable: "Live", vowel: "Short", mark: "None", tone: "Mid", round: "Round 1: Low + Live", note: "Ends in nasal /m/." },
+      { word: "ลม", rom: "lom", meaning: "wind", cls: "Low", consonant: "ล (Low)", syllable: "Live", vowel: "Short", mark: "None", tone: "Mid", round: "Round 1: Low + Live", note: "Ends in nasal /m/." },
+      { word: "ยา", rom: "yaa", meaning: "medicine", cls: "Low", consonant: "ย (Low)", syllable: "Live", vowel: "Long", mark: "None", tone: "Mid", round: "Round 1: Low + Live", note: "Open long vowel." },
+      { word: "งาน", rom: "ngaan", meaning: "work", cls: "Low", consonant: "ง (Low)", syllable: "Live", vowel: "Long", mark: "None", tone: "Mid", round: "Round 1: Low + Live", note: "Ends in nasal /n/." },
+      { word: "วัน", rom: "wan", meaning: "day", cls: "Low", consonant: "ว (Low)", syllable: "Live", vowel: "Short", mark: "None", tone: "Mid", round: "Round 1: Low + Live", note: "Ends in nasal /n/." },
+
+      // Round 2: Low + Dead (Short)
+      { word: "รัก", rom: "rák", meaning: "love", cls: "Low", consonant: "ร (Low)", syllable: "Dead", vowel: "Short", mark: "None", tone: "High", round: "Round 2: Low + Dead (Short)", note: "Hard stop /k/, short vowel → High tone." },
+      { word: "รับ", rom: "ráp", meaning: "receive", cls: "Low", consonant: "ร (Low)", syllable: "Dead", vowel: "Short", mark: "None", tone: "High", round: "Round 2: Low + Dead (Short)", note: "Hard stop /p/, short vowel → High tone." },
+      { word: "คิด", rom: "khít", meaning: "think", cls: "Low", consonant: "ค (Low)", syllable: "Dead", vowel: "Short", mark: "None", tone: "High", round: "Round 2: Low + Dead (Short)", note: "Hard stop /t/, short vowel → High tone." },
+      { word: "ชัด", rom: "chát", meaning: "clear", cls: "Low", consonant: "ช (Low)", syllable: "Dead", vowel: "Short", mark: "None", tone: "High", round: "Round 2: Low + Dead (Short)", note: "Hard stop /t/, short vowel → High tone." },
+      { word: "พัก", rom: "phák", meaning: "rest", cls: "Low", consonant: "พ (Low)", syllable: "Dead", vowel: "Short", mark: "None", tone: "High", round: "Round 2: Low + Dead (Short)", note: "Hard stop /k/, short vowel → High tone." },
+
+      // Round 3: Low + Dead (Long)
+      { word: "ยาก", rom: "yâak", meaning: "difficult", cls: "Low", consonant: "ย (Low)", syllable: "Dead", vowel: "Long", mark: "None", tone: "Falling", round: "Round 3: Low + Dead (Long)", note: "Hard stop /k/, long vowel → Falling tone." },
+      { word: "คาด", rom: "khâat", meaning: "expect", cls: "Low", consonant: "ค (Low)", syllable: "Dead", vowel: "Long", mark: "None", tone: "Falling", round: "Round 3: Low + Dead (Long)", note: "Hard stop /t/, long vowel → Falling tone." },
+      { word: "ราก", rom: "râak", meaning: "root", cls: "Low", consonant: "ร (Low)", syllable: "Dead", vowel: "Long", mark: "None", tone: "Falling", round: "Round 3: Low + Dead (Long)", note: "Hard stop /k/, long vowel → Falling tone." },
+      { word: "ชาติ", rom: "châat", meaning: "nation", cls: "Low", consonant: "ช (Low)", syllable: "Dead", vowel: "Long", mark: "None", tone: "Falling", round: "Round 3: Low + Dead (Long)", note: "The vowel mark ิ is silent; ต gives the final /t/ sound." },
+      { word: "ลาก", rom: "lâak", meaning: "drag", cls: "Low", consonant: "ล (Low)", syllable: "Dead", vowel: "Long", mark: "None", tone: "Falling", round: "Round 3: Low + Dead (Long)", note: "Hard stop /k/, long vowel → Falling tone." },
+
+      // Round 4: Middle + Live
+      { word: "กิน", rom: "kin", meaning: "eat", cls: "Middle", consonant: "ก (Middle)", syllable: "Live", vowel: "Short", mark: "None", tone: "Mid", round: "Round 4: Middle + Live", note: "Ends in nasal /n/." },
+      { word: "บ้าน", rom: "bâan", meaning: "house", cls: "Middle", consonant: "บ (Middle)", syllable: "Live", vowel: "Long", mark: "้ (ไม้โท)", tone: "Falling", round: "Round 4: Middle + Live", note: "Already marked with ไม้โท (้) → Falling tone." },
+      { word: "ดาว", rom: "daao", meaning: "star", cls: "Middle", consonant: "ด (Middle)", syllable: "Live", vowel: "Long", mark: "None", tone: "Mid", round: "Round 4: Middle + Live", note: "Open/sonorant ending." },
+      { word: "ตา", rom: "taa", meaning: "eye", cls: "Middle", consonant: "ต (Middle)", syllable: "Live", vowel: "Long", mark: "None", tone: "Mid", round: "Round 4: Middle + Live", note: "Open long vowel." },
+      { word: "อยู่", rom: "yùu", meaning: "stay", cls: "Middle", consonant: "อ (Middle, silent)", syllable: "Live", vowel: "Long", mark: "่ (ไม้เอก)", tone: "Low", round: "Round 4: Middle + Live", note: "Starts with silent อ, so it is Middle class. ไม้เอก (่) → Low tone." },
+
+      // Round 5: Middle + Dead (Short)
+      { word: "จับ", rom: "jàp", meaning: "catch", cls: "Middle", consonant: "จ (Middle)", syllable: "Dead", vowel: "Short", mark: "None", tone: "Low", round: "Round 5: Middle + Dead (Short)", note: "Unmarked Middle + Dead words take Low tone." },
+      { word: "ปิด", rom: "pìt", meaning: "close", cls: "Middle", consonant: "ป (Middle)", syllable: "Dead", vowel: "Short", mark: "None", tone: "Low", round: "Round 5: Middle + Dead (Short)", note: "Unmarked Middle + Dead words take Low tone." },
+      { word: "ตัด", rom: "tàt", meaning: "cut", cls: "Middle", consonant: "ต (Middle)", syllable: "Dead", vowel: "Short", mark: "None", tone: "Low", round: "Round 5: Middle + Dead (Short)", note: "Unmarked Middle + Dead words take Low tone." },
+      { word: "กด", rom: "kòt", meaning: "press", cls: "Middle", consonant: "ก (Middle)", syllable: "Dead", vowel: "Short", mark: "None", tone: "Low", round: "Round 5: Middle + Dead (Short)", note: "Unmarked Middle + Dead words take Low tone." },
+      { word: "ดึก", rom: "dùek", meaning: "late night", cls: "Middle", consonant: "ด (Middle)", syllable: "Dead", vowel: "Short", mark: "None", tone: "Low", round: "Round 5: Middle + Dead (Short)", note: "Unmarked Middle + Dead words take Low tone." },
+
+      // Round 6: Middle + Dead (Long)
+      { word: "บาท", rom: "bàat", meaning: "baht (Thai currency)", cls: "Middle", consonant: "บ (Middle)", syllable: "Dead", vowel: "Long", mark: "None", tone: "Low", round: "Round 6: Middle + Dead (Long)", note: "Unmarked Middle + Dead words take Low tone." },
+      { word: "จาก", rom: "jàak", meaning: "from", cls: "Middle", consonant: "จ (Middle)", syllable: "Dead", vowel: "Long", mark: "None", tone: "Low", round: "Round 6: Middle + Dead (Long)", note: "Unmarked Middle + Dead words take Low tone." },
+      { word: "ปาก", rom: "pàak", meaning: "mouth", cls: "Middle", consonant: "ป (Middle)", syllable: "Dead", vowel: "Long", mark: "None", tone: "Low", round: "Round 6: Middle + Dead (Long)", note: "Unmarked Middle + Dead words take Low tone." },
+      { word: "จูบ", rom: "jùup", meaning: "kiss", cls: "Middle", consonant: "จ (Middle)", syllable: "Dead", vowel: "Long", mark: "None", tone: "Low", round: "Round 6: Middle + Dead (Long)", note: "Unmarked Middle + Dead words take Low tone." },
+      { word: "ตาก", rom: "tàak", meaning: "dry in the sun", cls: "Middle", consonant: "ต (Middle)", syllable: "Dead", vowel: "Long", mark: "None", tone: "Low", round: "Round 6: Middle + Dead (Long)", note: "Unmarked Middle + Dead words take Low tone." },
+
+      // Round 7: High + Live
+      { word: "ขา", rom: "khǎa", meaning: "leg", cls: "High", consonant: "ข (High)", syllable: "Live", vowel: "Long", mark: "None", tone: "Rising", round: "Round 7: High + Live", note: "High + Live unmarked → Rising tone." },
+      { word: "ผี", rom: "phǐi", meaning: "ghost", cls: "High", consonant: "ผ (High)", syllable: "Live", vowel: "Long", mark: "None", tone: "Rising", round: "Round 7: High + Live", note: "High + Live unmarked → Rising tone." },
+      { word: "สวย", rom: "sǔay", meaning: "beautiful", cls: "High", consonant: "ส (High)", syllable: "Live", vowel: "Long", mark: "None", tone: "Rising", round: "Round 7: High + Live", note: "High + Live unmarked → Rising tone." },
+      { word: "หิน", rom: "hǐn", meaning: "stone / rock", cls: "High", consonant: "ห (High)", syllable: "Live", vowel: "Short", mark: "None", tone: "Rising", round: "Round 7: High + Live", note: "High + Live unmarked → Rising tone." },
+      { word: "หาว", rom: "hǎao", meaning: "yawn", cls: "High", consonant: "ห (High)", syllable: "Live", vowel: "Long", mark: "None", tone: "Rising", round: "Round 7: High + Live", note: "High + Live unmarked → Rising tone." },
+
+      // Round 8: High + Dead (Short)
+      { word: "ผัก", rom: "phàk", meaning: "vegetable", cls: "High", consonant: "ผ (High)", syllable: "Dead", vowel: "Short", mark: "None", tone: "Low", round: "Round 8: High + Dead (Short)", note: "Unmarked High + Dead words take Low tone." },
+      { word: "หก", rom: "hòk", meaning: "six", cls: "High", consonant: "ห (High)", syllable: "Dead", vowel: "Short", mark: "None", tone: "Low", round: "Round 8: High + Dead (Short)", note: "Unmarked High + Dead words take Low tone." },
+      { word: "ขับ", rom: "khàp", meaning: "drive", cls: "High", consonant: "ข (High)", syllable: "Dead", vowel: "Short", mark: "None", tone: "Low", round: "Round 8: High + Dead (Short)", note: "Unmarked High + Dead words take Low tone." },
+      { word: "สิบ", rom: "sìp", meaning: "ten", cls: "High", consonant: "ส (High)", syllable: "Dead", vowel: "Short", mark: "None", tone: "Low", round: "Round 8: High + Dead (Short)", note: "Unmarked High + Dead words take Low tone." },
+      { word: "ผิด", rom: "phìt", meaning: "wrong", cls: "High", consonant: "ผ (High)", syllable: "Dead", vowel: "Short", mark: "None", tone: "Low", round: "Round 8: High + Dead (Short)", note: "Unmarked High + Dead words take Low tone." },
+
+      // Round 9: High + Dead (Long)
+      { word: "ขาด", rom: "khàat", meaning: "missing / torn", cls: "High", consonant: "ข (High)", syllable: "Dead", vowel: "Long", mark: "None", tone: "Low", round: "Round 9: High + Dead (Long)", note: "Unmarked High + Dead words take Low tone." },
+      { word: "ถูก", rom: "thùuk", meaning: "correct / cheap", cls: "High", consonant: "ถ (High)", syllable: "Dead", vowel: "Long", mark: "None", tone: "Low", round: "Round 9: High + Dead (Long)", note: "Unmarked High + Dead words take Low tone." },
+      { word: "สาป", rom: "sàap", meaning: "curse", cls: "High", consonant: "ส (High)", syllable: "Dead", vowel: "Long", mark: "None", tone: "Low", round: "Round 9: High + Dead (Long)", note: "Unmarked High + Dead words take Low tone." },
+      { word: "หาด", rom: "hàat", meaning: "beach", cls: "High", consonant: "ห (High)", syllable: "Dead", vowel: "Long", mark: "None", tone: "Low", round: "Round 9: High + Dead (Long)", note: "Unmarked High + Dead words take Low tone." },
+      { word: "ฉีก", rom: "chìik", meaning: "tear / rip", cls: "High", consonant: "ฉ (High)", syllable: "Dead", vowel: "Long", mark: "None", tone: "Low", round: "Round 9: High + Dead (Long)", note: "Unmarked High + Dead words take Low tone." },
+
+      // Round 10: High + Tone Marks
+      { word: "ไข่", rom: "khài", meaning: "egg", cls: "High", consonant: "ข (High)", syllable: "Live", vowel: "Long", mark: "่ (ไม้เอก)", tone: "Low", round: "Round 10: High + Tone Marks", note: "High + ไม้เอก (่) → Low tone." },
+      { word: "ใส่", rom: "sài", meaning: "put in / wear", cls: "High", consonant: "ส (High)", syllable: "Live", vowel: "Long", mark: "่ (ไม้เอก)", tone: "Low", round: "Round 10: High + Tone Marks", note: "High + ไม้เอก (่) → Low tone." },
+      { word: "ผ่า", rom: "phàa", meaning: "cut open / split", cls: "High", consonant: "ผ (High)", syllable: "Live", vowel: "Long", mark: "่ (ไม้เอก)", tone: "Low", round: "Round 10: High + Tone Marks", note: "High + ไม้เอก (่) → Low tone." },
+      { word: "ข้าว", rom: "khâao", meaning: "rice", cls: "High", consonant: "ข (High)", syllable: "Live", vowel: "Long", mark: "้ (ไม้โท)", tone: "Falling", round: "Round 10: High + Tone Marks", note: "High + ไม้โท (้) → Falling tone." },
+      { word: "ผ้า", rom: "phâa", meaning: "cloth", cls: "High", consonant: "ผ (High)", syllable: "Live", vowel: "Long", mark: "้ (ไม้โท)", tone: "Falling", round: "Round 10: High + Tone Marks", note: "High + ไม้โท (้) → Falling tone." }
+    ];
+
+    let deck = [...ALL_CARDS];
+    let index = 0;
+
+    const cardEl = document.getElementById("flashcard");
+    const counterText = document.getElementById("counterText");
+    const roundText = document.getElementById("roundText");
+    const progressFill = document.getElementById("progressFill");
+    const filterSelect = document.getElementById("filterSelect");
+    const fontSelect = document.getElementById("fontSelect");
+    const fontDesc = document.getElementById("fontDesc");
+
+    function loadSavedFont() {
+      try {
+        const saved = localStorage.getItem(FONT_STORAGE_KEY);
+        if (saved && Object.prototype.hasOwnProperty.call(FONT_INFO, saved)) {
+          fontSelect.value = saved;
+        }
+      } catch {
+        // Ignore storage errors (e.g., restricted file/privacy contexts)
+      }
+    }
+
+    function applyFont() {
+      const selected = Object.prototype.hasOwnProperty.call(FONT_INFO, fontSelect.value)
+        ? fontSelect.value
+        : "Sarabun";
+      fontSelect.value = selected;
+      const info = FONT_INFO[selected];
+      document.documentElement.style.setProperty("--thai-font", info.stack);
+      fontDesc.textContent = info.desc;
+      try {
+        localStorage.setItem(FONT_STORAGE_KEY, selected);
+      } catch {
+        // Ignore storage errors
+      }
+    }
+
+    function renderCard() {
+      cardEl.classList.remove("is-flipped");
+      const item = deck[index];
+      document.getElementById("frontWord").textContent = item.word;
+
+      const clsBadge = document.getElementById("backClassBadge");
+      clsBadge.textContent = `${item.cls} Class`;
+      clsBadge.className = "badge " + (item.cls === "Low" ? "low" : item.cls === "Middle" ? "mid" : "high");
+
+      document.getElementById("backSyllableBadge").textContent = item.syllable;
+      document.getElementById("backVowelBadge").textContent = `${item.vowel} Vowel`;
+      document.getElementById("backTone").textContent = `${item.tone} Tone`;
+      document.getElementById("backRom").textContent = item.rom;
+      document.getElementById("backMeaning").textContent = item.meaning;
+      document.getElementById("backConsonant").textContent = item.consonant;
+      document.getElementById("backMark").textContent = item.mark;
+      document.getElementById("backNote").textContent = item.note;
+
+      counterText.textContent = `Card ${index + 1} of ${deck.length}`;
+      roundText.textContent = item.round;
+      progressFill.style.width = `${((index + 1) / deck.length) * 100}%`;
+    }
+
+    function flipCard() {
+      cardEl.classList.toggle("is-flipped");
+    }
+
+    function nextCard() {
+      index = (index + 1) % deck.length;
+      renderCard();
+    }
+
+    function prevCard() {
+      index = (index - 1 + deck.length) % deck.length;
+      renderCard();
+    }
+
+    function shuffleDeck() {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      index = 0;
+      renderCard();
+    }
+
+    function applyFilter() {
+      const val = filterSelect.value;
+      if (val === "all") {
+        deck = [...ALL_CARDS];
+      } else if (val === "marked") {
+        deck = ALL_CARDS.filter(c => c.mark !== "None");
+      } else {
+        deck = ALL_CARDS.filter(c => c.cls === val);
+      }
+      index = 0;
+      renderCard();
+    }
+
+    cardEl.addEventListener("click", flipCard);
+    document.getElementById("flipBtn").addEventListener("click", flipCard);
+    document.getElementById("nextBtn").addEventListener("click", nextCard);
+    document.getElementById("prevBtn").addEventListener("click", prevCard);
+    document.getElementById("shuffleBtn").addEventListener("click", shuffleDeck);
+    document.getElementById("resetBtn").addEventListener("click", applyFilter);
+    filterSelect.addEventListener("change", applyFilter);
+    fontSelect.addEventListener("change", applyFont);
+
+    document.addEventListener("keydown", (e) => {
+      const target = e.target instanceof Element ? e.target : null;
+      const onButton = target ? target.matches("button") : false;
+      const onSelect = target ? target.matches("select") : false;
+
+      if (e.key === "ArrowRight" && !onSelect) nextCard();
+      else if (e.key === "ArrowLeft" && !onSelect) prevCard();
+      else if ((e.key === " " || e.key === "Enter") && !onButton && !onSelect) {
+        e.preventDefault();
+        flipCard();
+      } else if (e.key.toLowerCase() === "s" && !onSelect) {
+        shuffleDeck();
+      }
+    });
+
+    function updateFilterLabels() {
+      for (const opt of filterSelect.options) {
+        const count = opt.value === "all" ? ALL_CARDS.length
+          : opt.value === "marked" ? ALL_CARDS.filter(c => c.mark !== "None").length
+          : ALL_CARDS.filter(c => c.cls === opt.value).length;
+        opt.textContent = `${opt.dataset.base} (${count})`;
+      }
+    }
+
+    updateFilterLabels();
+    loadSavedFont();
+    applyFont();
+    renderCard();
+  </script>
+</body>
+</html>
