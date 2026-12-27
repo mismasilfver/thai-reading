@@ -122,14 +122,13 @@
     .scene {
       width: 100%;
       max-width: 680px;
-      height: 360px;
       perspective: 1200px;
       margin-bottom: 22px;
     }
 
     .card {
       width: 100%;
-      height: 100%;
+      display: grid;
       position: relative;
       transform-style: preserve-3d;
       transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
@@ -141,8 +140,9 @@
     }
 
     .card-face {
-      position: absolute;
-      inset: 0;
+      grid-area: 1 / 1;
+      min-height: 360px;
+      box-sizing: border-box;
       backface-visibility: hidden;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -151,7 +151,7 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      padding: 28px;
+      padding: clamp(16px, 5vw, 28px);
       text-align: center;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
     }
@@ -159,6 +159,8 @@
     .card-back {
       transform: rotateY(180deg);
       gap: 14px;
+      padding-top: 24px;
+      padding-bottom: 24px;
     }
 
     .badge-row {
@@ -516,66 +518,66 @@
       { word: "วัน", rom: "wan", meaning: "day", cls: "Low", consonant: "ว (Low)", syllable: "Live", vowel: "Short", mark: "None", tone: "Mid", round: "Round 1: Low + Live", note: "Ends in nasal /n/." },
 
       // Round 2: Low + Dead (Short)
-      { word: "รัก", rom: "rák", meaning: "love", cls: "Low", consonant: "ร (Low)", syllable: "Dead", vowel: "Short", mark: "None", tone: "High", round: "Round 2: Low + Dead (Short)", note: "Hard stop /k/, short vowel → High tone." },
-      { word: "รับ", rom: "ráp", meaning: "receive", cls: "Low", consonant: "ร (Low)", syllable: "Dead", vowel: "Short", mark: "None", tone: "High", round: "Round 2: Low + Dead (Short)", note: "Hard stop /p/, short vowel → High tone." },
-      { word: "คิด", rom: "khít", meaning: "think", cls: "Low", consonant: "ค (Low)", syllable: "Dead", vowel: "Short", mark: "None", tone: "High", round: "Round 2: Low + Dead (Short)", note: "Hard stop /t/, short vowel → High tone." },
-      { word: "ชัด", rom: "chát", meaning: "clear", cls: "Low", consonant: "ช (Low)", syllable: "Dead", vowel: "Short", mark: "None", tone: "High", round: "Round 2: Low + Dead (Short)", note: "Hard stop /t/, short vowel → High tone." },
-      { word: "พัก", rom: "phák", meaning: "rest", cls: "Low", consonant: "พ (Low)", syllable: "Dead", vowel: "Short", mark: "None", tone: "High", round: "Round 2: Low + Dead (Short)", note: "Hard stop /k/, short vowel → High tone." },
+      { word: "รัก", rom: "rak", meaning: "love", cls: "Low", consonant: "ร (Low)", syllable: "Dead", vowel: "Short", mark: "None", tone: "High", round: "Round 2: Low + Dead (Short)", note: "Hard stop /k/, short vowel → High tone." },
+      { word: "รับ", rom: "rap", meaning: "receive", cls: "Low", consonant: "ร (Low)", syllable: "Dead", vowel: "Short", mark: "None", tone: "High", round: "Round 2: Low + Dead (Short)", note: "Hard stop /p/, short vowel → High tone." },
+      { word: "คิด", rom: "khit", meaning: "think", cls: "Low", consonant: "ค (Low)", syllable: "Dead", vowel: "Short", mark: "None", tone: "High", round: "Round 2: Low + Dead (Short)", note: "Hard stop /t/, short vowel → High tone." },
+      { word: "ชัด", rom: "chat", meaning: "clear", cls: "Low", consonant: "ช (Low)", syllable: "Dead", vowel: "Short", mark: "None", tone: "High", round: "Round 2: Low + Dead (Short)", note: "Hard stop /t/, short vowel → High tone." },
+      { word: "พัก", rom: "phak", meaning: "rest", cls: "Low", consonant: "พ (Low)", syllable: "Dead", vowel: "Short", mark: "None", tone: "High", round: "Round 2: Low + Dead (Short)", note: "Hard stop /k/, short vowel → High tone." },
 
       // Round 3: Low + Dead (Long)
-      { word: "ยาก", rom: "yâak", meaning: "difficult", cls: "Low", consonant: "ย (Low)", syllable: "Dead", vowel: "Long", mark: "None", tone: "Falling", round: "Round 3: Low + Dead (Long)", note: "Hard stop /k/, long vowel → Falling tone." },
-      { word: "คาด", rom: "khâat", meaning: "expect", cls: "Low", consonant: "ค (Low)", syllable: "Dead", vowel: "Long", mark: "None", tone: "Falling", round: "Round 3: Low + Dead (Long)", note: "Hard stop /t/, long vowel → Falling tone." },
-      { word: "ราก", rom: "râak", meaning: "root", cls: "Low", consonant: "ร (Low)", syllable: "Dead", vowel: "Long", mark: "None", tone: "Falling", round: "Round 3: Low + Dead (Long)", note: "Hard stop /k/, long vowel → Falling tone." },
-      { word: "ชาติ", rom: "châat", meaning: "nation", cls: "Low", consonant: "ช (Low)", syllable: "Dead", vowel: "Long", mark: "None", tone: "Falling", round: "Round 3: Low + Dead (Long)", note: "The vowel mark ิ is silent; ต gives the final /t/ sound." },
-      { word: "ลาก", rom: "lâak", meaning: "drag", cls: "Low", consonant: "ล (Low)", syllable: "Dead", vowel: "Long", mark: "None", tone: "Falling", round: "Round 3: Low + Dead (Long)", note: "Hard stop /k/, long vowel → Falling tone." },
+      { word: "ยาก", rom: "yaak", meaning: "difficult", cls: "Low", consonant: "ย (Low)", syllable: "Dead", vowel: "Long", mark: "None", tone: "Falling", round: "Round 3: Low + Dead (Long)", note: "Hard stop /k/, long vowel → Falling tone." },
+      { word: "คาด", rom: "khaat", meaning: "expect", cls: "Low", consonant: "ค (Low)", syllable: "Dead", vowel: "Long", mark: "None", tone: "Falling", round: "Round 3: Low + Dead (Long)", note: "Hard stop /t/, long vowel → Falling tone." },
+      { word: "ราก", rom: "raak", meaning: "root", cls: "Low", consonant: "ร (Low)", syllable: "Dead", vowel: "Long", mark: "None", tone: "Falling", round: "Round 3: Low + Dead (Long)", note: "Hard stop /k/, long vowel → Falling tone." },
+      { word: "ชาติ", rom: "chaat", meaning: "nation", cls: "Low", consonant: "ช (Low)", syllable: "Dead", vowel: "Long", mark: "None", tone: "Falling", round: "Round 3: Low + Dead (Long)", note: "The vowel mark ิ is silent; ต gives the final /t/ sound." },
+      { word: "ลาก", rom: "laak", meaning: "drag", cls: "Low", consonant: "ล (Low)", syllable: "Dead", vowel: "Long", mark: "None", tone: "Falling", round: "Round 3: Low + Dead (Long)", note: "Hard stop /k/, long vowel → Falling tone." },
 
       // Round 4: Middle + Live
       { word: "กิน", rom: "kin", meaning: "eat", cls: "Middle", consonant: "ก (Middle)", syllable: "Live", vowel: "Short", mark: "None", tone: "Mid", round: "Round 4: Middle + Live", note: "Ends in nasal /n/." },
-      { word: "บ้าน", rom: "bâan", meaning: "house", cls: "Middle", consonant: "บ (Middle)", syllable: "Live", vowel: "Long", mark: "้ (ไม้โท)", tone: "Falling", round: "Round 4: Middle + Live", note: "Already marked with ไม้โท (้) → Falling tone." },
+      { word: "บ้าน", rom: "baan", meaning: "house", cls: "Middle", consonant: "บ (Middle)", syllable: "Live", vowel: "Long", mark: "้ (ไม้โท)", tone: "Falling", round: "Round 4: Middle + Live", note: "Already marked with ไม้โท (้) → Falling tone." },
       { word: "ดาว", rom: "daao", meaning: "star", cls: "Middle", consonant: "ด (Middle)", syllable: "Live", vowel: "Long", mark: "None", tone: "Mid", round: "Round 4: Middle + Live", note: "Open/sonorant ending." },
       { word: "ตา", rom: "taa", meaning: "eye", cls: "Middle", consonant: "ต (Middle)", syllable: "Live", vowel: "Long", mark: "None", tone: "Mid", round: "Round 4: Middle + Live", note: "Open long vowel." },
-      { word: "อยู่", rom: "yùu", meaning: "stay", cls: "Middle", consonant: "อ (Middle, silent)", syllable: "Live", vowel: "Long", mark: "่ (ไม้เอก)", tone: "Low", round: "Round 4: Middle + Live", note: "Starts with silent อ, so it is Middle class. ไม้เอก (่) → Low tone." },
+      { word: "อยู่", rom: "yuu", meaning: "stay", cls: "Middle", consonant: "อ (Middle, silent)", syllable: "Live", vowel: "Long", mark: "่ (ไม้เอก)", tone: "Low", round: "Round 4: Middle + Live", note: "Starts with silent อ, so it is Middle class. ไม้เอก (่) → Low tone." },
 
       // Round 5: Middle + Dead (Short)
-      { word: "จับ", rom: "jàp", meaning: "catch", cls: "Middle", consonant: "จ (Middle)", syllable: "Dead", vowel: "Short", mark: "None", tone: "Low", round: "Round 5: Middle + Dead (Short)", note: "Unmarked Middle + Dead words take Low tone." },
-      { word: "ปิด", rom: "pìt", meaning: "close", cls: "Middle", consonant: "ป (Middle)", syllable: "Dead", vowel: "Short", mark: "None", tone: "Low", round: "Round 5: Middle + Dead (Short)", note: "Unmarked Middle + Dead words take Low tone." },
-      { word: "ตัด", rom: "tàt", meaning: "cut", cls: "Middle", consonant: "ต (Middle)", syllable: "Dead", vowel: "Short", mark: "None", tone: "Low", round: "Round 5: Middle + Dead (Short)", note: "Unmarked Middle + Dead words take Low tone." },
-      { word: "กด", rom: "kòt", meaning: "press", cls: "Middle", consonant: "ก (Middle)", syllable: "Dead", vowel: "Short", mark: "None", tone: "Low", round: "Round 5: Middle + Dead (Short)", note: "Unmarked Middle + Dead words take Low tone." },
-      { word: "ดึก", rom: "dùek", meaning: "late night", cls: "Middle", consonant: "ด (Middle)", syllable: "Dead", vowel: "Short", mark: "None", tone: "Low", round: "Round 5: Middle + Dead (Short)", note: "Unmarked Middle + Dead words take Low tone." },
+      { word: "จับ", rom: "jap", meaning: "catch", cls: "Middle", consonant: "จ (Middle)", syllable: "Dead", vowel: "Short", mark: "None", tone: "Low", round: "Round 5: Middle + Dead (Short)", note: "Unmarked Middle + Dead words take Low tone." },
+      { word: "ปิด", rom: "pit", meaning: "close", cls: "Middle", consonant: "ป (Middle)", syllable: "Dead", vowel: "Short", mark: "None", tone: "Low", round: "Round 5: Middle + Dead (Short)", note: "Unmarked Middle + Dead words take Low tone." },
+      { word: "ตัด", rom: "tat", meaning: "cut", cls: "Middle", consonant: "ต (Middle)", syllable: "Dead", vowel: "Short", mark: "None", tone: "Low", round: "Round 5: Middle + Dead (Short)", note: "Unmarked Middle + Dead words take Low tone." },
+      { word: "กด", rom: "kot", meaning: "press", cls: "Middle", consonant: "ก (Middle)", syllable: "Dead", vowel: "Short", mark: "None", tone: "Low", round: "Round 5: Middle + Dead (Short)", note: "Unmarked Middle + Dead words take Low tone." },
+      { word: "ดึก", rom: "duek", meaning: "late night", cls: "Middle", consonant: "ด (Middle)", syllable: "Dead", vowel: "Short", mark: "None", tone: "Low", round: "Round 5: Middle + Dead (Short)", note: "Unmarked Middle + Dead words take Low tone." },
 
       // Round 6: Middle + Dead (Long)
-      { word: "บาท", rom: "bàat", meaning: "baht (Thai currency)", cls: "Middle", consonant: "บ (Middle)", syllable: "Dead", vowel: "Long", mark: "None", tone: "Low", round: "Round 6: Middle + Dead (Long)", note: "Unmarked Middle + Dead words take Low tone." },
-      { word: "จาก", rom: "jàak", meaning: "from", cls: "Middle", consonant: "จ (Middle)", syllable: "Dead", vowel: "Long", mark: "None", tone: "Low", round: "Round 6: Middle + Dead (Long)", note: "Unmarked Middle + Dead words take Low tone." },
-      { word: "ปาก", rom: "pàak", meaning: "mouth", cls: "Middle", consonant: "ป (Middle)", syllable: "Dead", vowel: "Long", mark: "None", tone: "Low", round: "Round 6: Middle + Dead (Long)", note: "Unmarked Middle + Dead words take Low tone." },
-      { word: "จูบ", rom: "jùup", meaning: "kiss", cls: "Middle", consonant: "จ (Middle)", syllable: "Dead", vowel: "Long", mark: "None", tone: "Low", round: "Round 6: Middle + Dead (Long)", note: "Unmarked Middle + Dead words take Low tone." },
-      { word: "ตาก", rom: "tàak", meaning: "dry in the sun", cls: "Middle", consonant: "ต (Middle)", syllable: "Dead", vowel: "Long", mark: "None", tone: "Low", round: "Round 6: Middle + Dead (Long)", note: "Unmarked Middle + Dead words take Low tone." },
+      { word: "บาท", rom: "baat", meaning: "baht (Thai currency)", cls: "Middle", consonant: "บ (Middle)", syllable: "Dead", vowel: "Long", mark: "None", tone: "Low", round: "Round 6: Middle + Dead (Long)", note: "Unmarked Middle + Dead words take Low tone." },
+      { word: "จาก", rom: "jaak", meaning: "from", cls: "Middle", consonant: "จ (Middle)", syllable: "Dead", vowel: "Long", mark: "None", tone: "Low", round: "Round 6: Middle + Dead (Long)", note: "Unmarked Middle + Dead words take Low tone." },
+      { word: "ปาก", rom: "paak", meaning: "mouth", cls: "Middle", consonant: "ป (Middle)", syllable: "Dead", vowel: "Long", mark: "None", tone: "Low", round: "Round 6: Middle + Dead (Long)", note: "Unmarked Middle + Dead words take Low tone." },
+      { word: "จูบ", rom: "juup", meaning: "kiss", cls: "Middle", consonant: "จ (Middle)", syllable: "Dead", vowel: "Long", mark: "None", tone: "Low", round: "Round 6: Middle + Dead (Long)", note: "Unmarked Middle + Dead words take Low tone." },
+      { word: "ตาก", rom: "taak", meaning: "dry in the sun", cls: "Middle", consonant: "ต (Middle)", syllable: "Dead", vowel: "Long", mark: "None", tone: "Low", round: "Round 6: Middle + Dead (Long)", note: "Unmarked Middle + Dead words take Low tone." },
 
       // Round 7: High + Live
-      { word: "ขา", rom: "khǎa", meaning: "leg", cls: "High", consonant: "ข (High)", syllable: "Live", vowel: "Long", mark: "None", tone: "Rising", round: "Round 7: High + Live", note: "High + Live unmarked → Rising tone." },
-      { word: "ผี", rom: "phǐi", meaning: "ghost", cls: "High", consonant: "ผ (High)", syllable: "Live", vowel: "Long", mark: "None", tone: "Rising", round: "Round 7: High + Live", note: "High + Live unmarked → Rising tone." },
-      { word: "สวย", rom: "sǔay", meaning: "beautiful", cls: "High", consonant: "ส (High)", syllable: "Live", vowel: "Long", mark: "None", tone: "Rising", round: "Round 7: High + Live", note: "High + Live unmarked → Rising tone." },
-      { word: "หิน", rom: "hǐn", meaning: "stone / rock", cls: "High", consonant: "ห (High)", syllable: "Live", vowel: "Short", mark: "None", tone: "Rising", round: "Round 7: High + Live", note: "High + Live unmarked → Rising tone." },
-      { word: "หาว", rom: "hǎao", meaning: "yawn", cls: "High", consonant: "ห (High)", syllable: "Live", vowel: "Long", mark: "None", tone: "Rising", round: "Round 7: High + Live", note: "High + Live unmarked → Rising tone." },
+      { word: "ขา", rom: "khaa", meaning: "leg", cls: "High", consonant: "ข (High)", syllable: "Live", vowel: "Long", mark: "None", tone: "Rising", round: "Round 7: High + Live", note: "High + Live unmarked → Rising tone." },
+      { word: "ผี", rom: "phii", meaning: "ghost", cls: "High", consonant: "ผ (High)", syllable: "Live", vowel: "Long", mark: "None", tone: "Rising", round: "Round 7: High + Live", note: "High + Live unmarked → Rising tone." },
+      { word: "สวย", rom: "suay", meaning: "beautiful", cls: "High", consonant: "ส (High)", syllable: "Live", vowel: "Long", mark: "None", tone: "Rising", round: "Round 7: High + Live", note: "High + Live unmarked → Rising tone." },
+      { word: "หิน", rom: "hin", meaning: "stone / rock", cls: "High", consonant: "ห (High)", syllable: "Live", vowel: "Short", mark: "None", tone: "Rising", round: "Round 7: High + Live", note: "High + Live unmarked → Rising tone." },
+      { word: "หาว", rom: "haao", meaning: "yawn", cls: "High", consonant: "ห (High)", syllable: "Live", vowel: "Long", mark: "None", tone: "Rising", round: "Round 7: High + Live", note: "High + Live unmarked → Rising tone." },
 
       // Round 8: High + Dead (Short)
-      { word: "ผัก", rom: "phàk", meaning: "vegetable", cls: "High", consonant: "ผ (High)", syllable: "Dead", vowel: "Short", mark: "None", tone: "Low", round: "Round 8: High + Dead (Short)", note: "Unmarked High + Dead words take Low tone." },
-      { word: "หก", rom: "hòk", meaning: "six", cls: "High", consonant: "ห (High)", syllable: "Dead", vowel: "Short", mark: "None", tone: "Low", round: "Round 8: High + Dead (Short)", note: "Unmarked High + Dead words take Low tone." },
-      { word: "ขับ", rom: "khàp", meaning: "drive", cls: "High", consonant: "ข (High)", syllable: "Dead", vowel: "Short", mark: "None", tone: "Low", round: "Round 8: High + Dead (Short)", note: "Unmarked High + Dead words take Low tone." },
-      { word: "สิบ", rom: "sìp", meaning: "ten", cls: "High", consonant: "ส (High)", syllable: "Dead", vowel: "Short", mark: "None", tone: "Low", round: "Round 8: High + Dead (Short)", note: "Unmarked High + Dead words take Low tone." },
-      { word: "ผิด", rom: "phìt", meaning: "wrong", cls: "High", consonant: "ผ (High)", syllable: "Dead", vowel: "Short", mark: "None", tone: "Low", round: "Round 8: High + Dead (Short)", note: "Unmarked High + Dead words take Low tone." },
+      { word: "ผัก", rom: "phak", meaning: "vegetable", cls: "High", consonant: "ผ (High)", syllable: "Dead", vowel: "Short", mark: "None", tone: "Low", round: "Round 8: High + Dead (Short)", note: "Unmarked High + Dead words take Low tone." },
+      { word: "หก", rom: "hok", meaning: "six", cls: "High", consonant: "ห (High)", syllable: "Dead", vowel: "Short", mark: "None", tone: "Low", round: "Round 8: High + Dead (Short)", note: "Unmarked High + Dead words take Low tone." },
+      { word: "ขับ", rom: "khap", meaning: "drive", cls: "High", consonant: "ข (High)", syllable: "Dead", vowel: "Short", mark: "None", tone: "Low", round: "Round 8: High + Dead (Short)", note: "Unmarked High + Dead words take Low tone." },
+      { word: "สิบ", rom: "sip", meaning: "ten", cls: "High", consonant: "ส (High)", syllable: "Dead", vowel: "Short", mark: "None", tone: "Low", round: "Round 8: High + Dead (Short)", note: "Unmarked High + Dead words take Low tone." },
+      { word: "ผิด", rom: "phit", meaning: "wrong", cls: "High", consonant: "ผ (High)", syllable: "Dead", vowel: "Short", mark: "None", tone: "Low", round: "Round 8: High + Dead (Short)", note: "Unmarked High + Dead words take Low tone." },
 
       // Round 9: High + Dead (Long)
-      { word: "ขาด", rom: "khàat", meaning: "missing / torn", cls: "High", consonant: "ข (High)", syllable: "Dead", vowel: "Long", mark: "None", tone: "Low", round: "Round 9: High + Dead (Long)", note: "Unmarked High + Dead words take Low tone." },
-      { word: "ถูก", rom: "thùuk", meaning: "correct / cheap", cls: "High", consonant: "ถ (High)", syllable: "Dead", vowel: "Long", mark: "None", tone: "Low", round: "Round 9: High + Dead (Long)", note: "Unmarked High + Dead words take Low tone." },
-      { word: "สาป", rom: "sàap", meaning: "curse", cls: "High", consonant: "ส (High)", syllable: "Dead", vowel: "Long", mark: "None", tone: "Low", round: "Round 9: High + Dead (Long)", note: "Unmarked High + Dead words take Low tone." },
-      { word: "หาด", rom: "hàat", meaning: "beach", cls: "High", consonant: "ห (High)", syllable: "Dead", vowel: "Long", mark: "None", tone: "Low", round: "Round 9: High + Dead (Long)", note: "Unmarked High + Dead words take Low tone." },
-      { word: "ฉีก", rom: "chìik", meaning: "tear / rip", cls: "High", consonant: "ฉ (High)", syllable: "Dead", vowel: "Long", mark: "None", tone: "Low", round: "Round 9: High + Dead (Long)", note: "Unmarked High + Dead words take Low tone." },
+      { word: "ขาด", rom: "khaat", meaning: "missing / torn", cls: "High", consonant: "ข (High)", syllable: "Dead", vowel: "Long", mark: "None", tone: "Low", round: "Round 9: High + Dead (Long)", note: "Unmarked High + Dead words take Low tone." },
+      { word: "ถูก", rom: "thuuk", meaning: "correct / cheap", cls: "High", consonant: "ถ (High)", syllable: "Dead", vowel: "Long", mark: "None", tone: "Low", round: "Round 9: High + Dead (Long)", note: "Unmarked High + Dead words take Low tone." },
+      { word: "สาป", rom: "saap", meaning: "curse", cls: "High", consonant: "ส (High)", syllable: "Dead", vowel: "Long", mark: "None", tone: "Low", round: "Round 9: High + Dead (Long)", note: "Unmarked High + Dead words take Low tone." },
+      { word: "หาด", rom: "haat", meaning: "beach", cls: "High", consonant: "ห (High)", syllable: "Dead", vowel: "Long", mark: "None", tone: "Low", round: "Round 9: High + Dead (Long)", note: "Unmarked High + Dead words take Low tone." },
+      { word: "ฉีก", rom: "chiik", meaning: "tear / rip", cls: "High", consonant: "ฉ (High)", syllable: "Dead", vowel: "Long", mark: "None", tone: "Low", round: "Round 9: High + Dead (Long)", note: "Unmarked High + Dead words take Low tone." },
 
       // Round 10: High + Tone Marks
       { word: "ไข่", rom: "khài", meaning: "egg", cls: "High", consonant: "ข (High)", syllable: "Live", vowel: "Long", mark: "่ (ไม้เอก)", tone: "Low", round: "Round 10: High + Tone Marks", note: "High + ไม้เอก (่) → Low tone." },
       { word: "ใส่", rom: "sài", meaning: "put in / wear", cls: "High", consonant: "ส (High)", syllable: "Live", vowel: "Long", mark: "่ (ไม้เอก)", tone: "Low", round: "Round 10: High + Tone Marks", note: "High + ไม้เอก (่) → Low tone." },
       { word: "ผ่า", rom: "phàa", meaning: "cut open / split", cls: "High", consonant: "ผ (High)", syllable: "Live", vowel: "Long", mark: "่ (ไม้เอก)", tone: "Low", round: "Round 10: High + Tone Marks", note: "High + ไม้เอก (่) → Low tone." },
-      { word: "ข้าว", rom: "khâao", meaning: "rice", cls: "High", consonant: "ข (High)", syllable: "Live", vowel: "Long", mark: "้ (ไม้โท)", tone: "Falling", round: "Round 10: High + Tone Marks", note: "High + ไม้โท (้) → Falling tone." },
+      { word: "ข้าว", rom: "khaao", meaning: "rice", cls: "High", consonant: "ข (High)", syllable: "Live", vowel: "Long", mark: "้ (ไม้โท)", tone: "Falling", round: "Round 10: High + Tone Marks", note: "High + ไม้โท (้) → Falling tone." },
       { word: "ผ้า", rom: "phâa", meaning: "cloth", cls: "High", consonant: "ผ (High)", syllable: "Live", vowel: "Long", mark: "้ (ไม้โท)", tone: "Falling", round: "Round 10: High + Tone Marks", note: "High + ไม้โท (้) → Falling tone." }
     ];
 
